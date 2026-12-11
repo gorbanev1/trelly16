@@ -9,11 +9,28 @@ import FormGroup from "@mui/material/FormGroup"
 import FormLabel from "@mui/material/FormLabel"
 import Grid from "@mui/material/Grid2"
 import TextField from "@mui/material/TextField"
+import {useForm} from "react-hook-form"
 
 export const Login = () => {
   const themeMode = useAppSelector(selectThemeMode)
 
   const theme = getTheme(themeMode)
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    control,
+      formState: {errors},
+  } = useForm<LoginInputs>({
+    defaultValues: {login: '', password: '', rememberMe: false},
+  })
+
+  type LoginInputs = {
+    login: string,
+    password: string
+    rememberMe: boolean
+  }
 
   return (
     <Grid container justifyContent={"center"}>
@@ -33,9 +50,9 @@ export const Login = () => {
           <p>APIHub → Trelly API → settings → Basic authentication</p>
         </FormLabel>
         <FormGroup>
-          <TextField label="Login" margin="normal" />
-          <TextField type="password" label="Password" margin="normal" />
-          <FormControlLabel label="Remember me" control={<Checkbox />} />
+          <TextField label="Login" margin="normal" {...register('login')}/>
+          <TextField type="password" label="Password" margin="normal" {...register('password')} />
+          <FormControlLabel label="Remember me" control={<Checkbox {...register('rememberMe')} />} />
           <Button type="submit" variant="contained" color="primary">
             Login
           </Button>

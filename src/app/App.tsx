@@ -1,6 +1,5 @@
 import "./App.css"
 import { selectThemeMode } from "@/app/app-slice"
-import { Main } from "@/app/Main"
 import { ErrorSnackbar } from "@/common/components"
 import { Header } from "@/common/components/Header/Header"
 import { useAppSelector } from "@/common/hooks"
@@ -19,7 +18,7 @@ export const App = () => {
       <div className={"app"}>
         <CssBaseline />
         <Header />
-        <Routing/>
+        <Routing />
         <ErrorSnackbar />
       </div>
     </ThemeProvider>
